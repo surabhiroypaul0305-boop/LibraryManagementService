@@ -1,15 +1,17 @@
 package Model;
+
+import util.IdGenerator;
+
 public class BookCopies {
     private int copyId;
     private Book book;
     private BookStockStatus status;
-    public BookCopies(int copyId, Book book, BookStockStatus status) {
-        this.copyId = copyId;
+    public BookCopies( Book book) {
+        this.copyId = IdGenerator.getInstance().generateId();
         this.book = book;
-        this.status = status;
+        this.status = BookStockStatus.AVAILABLE;
     }
-    public BookCopies(Book book) {
-    }
+
     public Book getBook() {
         return book;
     }
