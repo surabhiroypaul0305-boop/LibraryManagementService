@@ -63,4 +63,14 @@ public class BorrowingService {
         }
         System.out.println("Return: patron=" + patronId + " copyId=" + copyId);
     }
+    public void printBorrowedBooks() {
+        for (Patron patron : patronService.getAllPatrons()) {
+            for (LoanRecord loan : patron.getActiveLoans()) {
+                System.out.println(patron.getName() + " (id=" + patron.getId() + ") has borrowed '"
+                        + loan.getBook().getTitle() + "' copyId=" + loan.getBookCopies().getCopyId()
+                        + " due " + loan.getDueDate());
+            }
+        }
+    }
+
 }

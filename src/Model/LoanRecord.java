@@ -8,9 +8,6 @@ public class LoanRecord {
     private Book book;
     private BookCopies bookCopies;
 
-    public LoanRecord(Book book, BookCopies copy, LocalDate today, LocalDate localDate) {
-    }
-
     public boolean isActive() {
         return returnedDate == null;      // true = still borrowed
     }
@@ -18,13 +15,20 @@ public class LoanRecord {
         this.returnedDate = LocalDate.now();
     }
 
-    public LoanRecord(LocalDate borrowDate, LocalDate dueDate, LocalDate returnedDate,Book book, BookCopies bookCopies) {
-        this.borrowDate = borrowDate;
-        this.dueDate = dueDate;
-        this.returnedDate = returnedDate;
+    public LoanRecord(Book book, BookCopies bookCopies, LocalDate borrowDate, LocalDate dueDate) {
         this.book = book;
         this.bookCopies = bookCopies;
+        this.borrowDate = borrowDate;
+        this.dueDate = dueDate;
     }
+
+//    public LoanRecord(LocalDate borrowDate, LocalDate dueDate, LocalDate returnedDate,Book book, BookCopies bookCopies) {
+//        this.borrowDate = borrowDate;
+//        this.dueDate = dueDate;
+//        this.returnedDate = returnedDate;
+//        this.book = book;
+//        this.bookCopies = bookCopies;
+//    }
     public BookStockStatus getBookStockStatus() {
         return bookStockStatus;
     }

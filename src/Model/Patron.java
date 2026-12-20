@@ -1,5 +1,6 @@
 package Model;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -7,7 +8,7 @@ public class Patron {
     private String Name;
     private String Email;
     private String Mobile;
-    private List<LoanRecord> history;
+    private List<LoanRecord> history = new ArrayList<>();
     private int id;
     public void setName(String name) {
         Name = name;
@@ -30,6 +31,7 @@ public class Patron {
     }
 
     public List<LoanRecord> getActiveLoans(){
+
         return history.stream().filter(c -> c.isActive() == true).toList();
     }
 
@@ -37,4 +39,6 @@ public class Patron {
         this.id = id;
     }
     public int getId() { return id; }
+    public String getName() { return Name; }
+
 }

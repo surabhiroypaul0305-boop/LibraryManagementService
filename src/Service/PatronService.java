@@ -6,9 +6,7 @@ import Model.Patron;
 import exception.BookNotFoundException;
 import util.IdGenerator;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class PatronService {
     private final Map<String, Patron> patrons = new HashMap<>();
@@ -32,6 +30,9 @@ public class PatronService {
         patron.setEmail(email);
         patron.setMobile(mobile);
         System.out.println("Patron updated: " + id);
+    }
+    public Collection<Patron> getAllPatrons() {
+        return Collections.unmodifiableCollection(patrons.values());
     }
 
     public Patron getPatron(String id) {
